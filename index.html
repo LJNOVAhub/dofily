@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta name="google-site-verification" content="w-apV-9DF57wA1rV0oSYQlESncDp1gHmaJWjHP8BLPA" />
-  <meta name="monetag" content="766f1282145ef202297b5f48c5e10070">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Dofily Pro | دوفيلي - نظام الفواتير والدوفيات للحرفيين</title>
+  <title>Dofily Pro | دوفيلي - نظام الفواتير والدوفيات الاحترافي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #2563eb;
@@ -16,11 +16,11 @@
       --muted: #64748b;
       --success: #16a34a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text); padding-bottom: 70px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Readex Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 70px; min-height: 100vh; }
     
     header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-    .logo { font-size: 1.35rem; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; touch-action: manipulation; }
+    .logo { font-size: 1.35rem; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
     .logo span { color: #0f172a; font-weight: 800; font-size: 1.15rem; }
     
     .nav-btns { display: flex; gap: 8px; align-items: center; }
@@ -28,10 +28,7 @@
     .lang-btns button { background: #f1f5f9; border: 1px solid var(--border); padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 700; }
     .lang-btns button.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Smart Ad Slots (Never appear on PDF print) */
-    .ad-banner-slot { width: 100%; max-width: 680px; margin: 12px auto; padding: 14px; background: #f1f5f9; border: 1.5px dashed #cbd5e1; border-radius: 10px; text-align: center; color: #94a3b8; font-size: 0.8rem; font-weight: 600; }
-
-    .container { max-width: 680px; margin: 10px auto; padding: 0 15px; }
+    .container { max-width: 680px; margin: 15px auto; padding: 0 15px; }
     .card { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 14px; }
     
     .card-title { font-size: 0.95rem; font-weight: 800; color: #1e293b; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
@@ -55,8 +52,10 @@
     .total-val { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
 
     .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 13px; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 13px; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+    .btn-main:hover { background: var(--primary-dark); }
     .btn-wa { background: #25d366; }
+    .btn-wa:hover { background: #1eb956; }
     .btn-save { background: #0f172a; }
 
     /* Modals */
@@ -64,23 +63,24 @@
     .modal { background: white; width: 100%; max-width: 500px; border-radius: 14px; padding: 20px; max-height: 85vh; overflow-y: auto; text-align: right; }
     .archive-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
 
-    /* Admin Dashboard Panel */
+    /* Secret Admin Dashboard */
     .admin-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 15px; }
     .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
     .stat-val { font-size: 1.2rem; font-weight: 900; color: var(--primary); }
     .stat-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-    /* Clean Print Template (Zero Ads on Printed Invoice) */
+    /* Clean Print Template (Zero bugs, official A4 layout) */
     #printableArea { display: none; }
     @media print {
-      body { background: white !important; padding: 0 !important; }
-      .no-print, header, footer, .ad-banner-slot { display: none !important; }
-      #printableArea { display: block !important; width: 100% !important; padding: 15px !important; }
+      body { background: white !important; padding: 0 !important; color: #000 !important; }
+      .no-print, header, footer { display: none !important; }
+      #printableArea { display: block !important; width: 100% !important; padding: 20px !important; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Service Suggestions Datalist -->
   <datalist id="servicesList">
     <option value="تركيب وإصلاح صنبور مياه">
     <option value="صيانة وفتح قنوات الصرف الصحي">
@@ -95,7 +95,7 @@
   </datalist>
 
   <header class="no-print">
-    <!-- Secret Long-Press (1.5s) on Logo -->
+    <!-- Secret Long-Press (1.5s) on Logo for Admin -->
     <div class="logo" id="mainLogo" title="Dofily Pro">⚡ Dofily <span>دوفيلي Pro</span></div>
     <div class="nav-btns">
       <button class="btn-archive-nav" onclick="openArchiveModal()">📂 الأرشيف</button>
@@ -108,25 +108,20 @@
     </div>
   </header>
 
-  <!-- Top Ad Slot (Passive Revenue from Google visitors) -->
-  <div class="ad-banner-slot no-print">
-    <span>[ مساحة إعلانية - Google AdSense / Monetag Header 728x90 / 320x50 ]</span>
-  </div>
-
   <div class="container no-print">
 
     <!-- 1. Document & Currency Settings -->
     <div class="card">
       <div class="grid-3">
         <div class="form-group">
-          <label>نوع الوثيقة:</label>
+          <label id="lbl-type">نوع الوثيقة:</label>
           <select id="docType">
             <option value="Devis / دوفي رسمي">Devis / دوفي رسمي</option>
             <option value="Facture / فاتورة رسمية">Facture / فاتورة رسمية</option>
           </select>
         </div>
         <div class="form-group">
-          <label>العملة المعتمدة:</label>
+          <label id="lbl-currency">العملة المعتمدة:</label>
           <select id="docCurrency" onchange="onCurrencyChange()">
             <option value="MAD">درهم (MAD)</option>
             <option value="EUR">أورو (€)</option>
@@ -135,7 +130,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>التاريخ:</label>
+          <label id="lbl-date">التاريخ:</label>
           <input type="date" id="docDate">
         </div>
       </div>
@@ -146,11 +141,11 @@
       <div class="card-title">معلومات المهني / الحرفي (المُرسِل):</div>
       <div class="grid-2">
         <div class="form-group">
-          <label>اسم الحرفي / الشركة:</label>
+          <label id="lbl-myname">اسم الحرفي / الشركة:</label>
           <input type="text" id="myName" placeholder="مثال: عزيز تريسيان وكليماتيزاسيون" oninput="saveDraft()">
         </div>
         <div class="form-group">
-          <label>رقم الهاتف:</label>
+          <label id="lbl-myphone">رقم الهاتف:</label>
           <input type="text" id="myPhone" placeholder="0600000000" oninput="saveDraft()">
         </div>
       </div>
@@ -178,11 +173,11 @@
       </div>
       <div class="grid-2">
         <div class="form-group">
-          <label>اسم الكليان:</label>
+          <label id="lbl-cname">اسم الكليان:</label>
           <input type="text" id="clientName" placeholder="مثال: سي كريم العلمي" oninput="saveDraft()">
         </div>
         <div class="form-group">
-          <label>واتساب الكليان:</label>
+          <label id="lbl-cphone">واتساب الكليان:</label>
           <input type="text" id="clientPhone" placeholder="0611223344" oninput="saveDraft()">
         </div>
       </div>
@@ -200,11 +195,6 @@
       </div>
     </div>
 
-    <!-- In-Content Native Ad Slot -->
-    <div class="ad-banner-slot no-print" style="margin: 15px 0;">
-      <span>[ مساحة إعلانية - Native Ad وسط المحتوى ]</span>
-    </div>
-
     <!-- 5. Payment Terms & Conditions -->
     <div class="card">
       <div class="card-title">شروط الدفع والملاحظات الإضافية:</div>
@@ -220,12 +210,7 @@
 
   </div>
 
-  <!-- Bottom Ad Slot -->
-  <div class="ad-banner-slot no-print" style="margin-bottom: 25px;">
-    <span>[ مساحة إعلانية - Banner سفلي ]</span>
-  </div>
-
-  <!-- Printable Official PDF View (Zero Ads!) -->
+  <!-- Printable Official PDF View (100% Clean) -->
   <div id="printableArea">
     <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #2563eb; padding-bottom:15px; margin-bottom:20px;">
       <div>
@@ -281,7 +266,7 @@
     </div>
 
     <div id="p-watermark" style="border-top:1px dashed #cbd5e1; padding-top:12px; text-align:center; font-size:11px; color:#94a3b8;">
-      شكراً على تعاملكم معنا! تم إصدار هذه الوثيقة عبر منصة Dofily Pro.
+      شكراً على تعاملكم معنا! تم إصدار هذه الوثيقة عبر منصة Dofily Pro الرسمية.
     </div>
   </div>
 
@@ -330,9 +315,16 @@
   <script>
     document.getElementById('docDate').valueAsDate = new Date();
 
-    let logoDataUrl = localStorage.getItem('dofily_logo') || '';
-    let cachetDataUrl = localStorage.getItem('dofily_cachet') || '';
-    let hideWatermark = localStorage.getItem('dofily_hide_watermark') === 'true';
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch(e) { return null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch(e) { console.warn("Storage full or blocked", e); }
+    }
+
+    let logoDataUrl = safeGet('dofily_logo') || '';
+    let cachetDataUrl = safeGet('dofily_cachet') || '';
+    let hideWatermark = safeGet('dofily_hide_watermark') === 'true';
 
     if (logoDataUrl) {
       document.getElementById('logoPreview').src = logoDataUrl;
@@ -345,14 +337,23 @@
       document.getElementById('cachetText').style.display = 'none';
     }
 
-    let items = JSON.parse(localStorage.getItem('dofily_items')) || [
-      { desc: 'تركيب وإصلاح صنبور مياه', qty: 1, price: 200 },
-      { desc: 'صيانة وفتح قنوات الصرف الصحي', qty: 1, price: 150 }
-    ];
+    let items = [];
+    try {
+      items = JSON.parse(safeGet('dofily_items')) || [
+        { desc: 'تركيب وإصلاح صنبور مياه', qty: 1, price: 200 },
+        { desc: 'صيانة وفتح قنوات الصرف الصحي', qty: 1, price: 150 }
+      ];
+    } catch(e) {
+      items = [{ desc: 'خدمة عامة', qty: 1, price: 100 }];
+    }
 
-    let savedClients = JSON.parse(localStorage.getItem('dofily_clients')) || [];
-    let archive = JSON.parse(localStorage.getItem('dofily_archive')) || [];
+    let savedClients = [];
+    try { savedClients = JSON.parse(safeGet('dofily_clients')) || []; } catch(e) { savedClients = []; }
 
+    let archive = [];
+    try { archive = JSON.parse(safeGet('dofily_archive')) || []; } catch(e) { archive = []; }
+
+    // High performance image compressor
     function handleCompressedImageUpload(e, imgId, textId, storageKey) {
       const file = e.target.files[0];
       if (!file) return;
@@ -378,7 +379,7 @@
           document.getElementById(imgId).src = compressed;
           document.getElementById(imgId).style.display = 'block';
           document.getElementById(textId).style.display = 'none';
-          localStorage.setItem(storageKey, compressed);
+          safeSet(storageKey, compressed);
         };
         img.src = evt.target.result;
       };
@@ -386,20 +387,20 @@
     }
 
     function saveDraft() {
-      localStorage.setItem('dofily_myname', document.getElementById('myName').value);
-      localStorage.setItem('dofily_myphone', document.getElementById('myPhone').value);
-      localStorage.setItem('dofily_cname', document.getElementById('clientName').value);
-      localStorage.setItem('dofily_cphone', document.getElementById('clientPhone').value);
-      localStorage.setItem('dofily_terms', document.getElementById('termsNotes').value);
-      localStorage.setItem('dofily_items', JSON.stringify(items));
+      safeSet('dofily_myname', document.getElementById('myName').value);
+      safeSet('dofily_myphone', document.getElementById('myPhone').value);
+      safeSet('dofily_cname', document.getElementById('clientName').value);
+      safeSet('dofily_cphone', document.getElementById('clientPhone').value);
+      safeSet('dofily_terms', document.getElementById('termsNotes').value);
+      safeSet('dofily_items', JSON.stringify(items));
     }
 
     function loadDraft() {
-      if(localStorage.getItem('dofily_myname')) document.getElementById('myName').value = localStorage.getItem('dofily_myname');
-      if(localStorage.getItem('dofily_myphone')) document.getElementById('myPhone').value = localStorage.getItem('dofily_myphone');
-      if(localStorage.getItem('dofily_cname')) document.getElementById('clientName').value = localStorage.getItem('dofily_cname');
-      if(localStorage.getItem('dofily_cphone')) document.getElementById('clientPhone').value = localStorage.getItem('dofily_cphone');
-      if(localStorage.getItem('dofily_terms')) document.getElementById('termsNotes').value = localStorage.getItem('dofily_terms');
+      if(safeGet('dofily_myname')) document.getElementById('myName').value = safeGet('dofily_myname');
+      if(safeGet('dofily_myphone')) document.getElementById('myPhone').value = safeGet('dofily_myphone');
+      if(safeGet('dofily_cname')) document.getElementById('clientName').value = safeGet('dofily_cname');
+      if(safeGet('dofily_cphone')) document.getElementById('clientPhone').value = safeGet('dofily_cphone');
+      if(safeGet('dofily_terms')) document.getElementById('termsNotes').value = safeGet('dofily_terms');
       populateSavedClientsDropdown();
     }
 
@@ -479,11 +480,11 @@
       document.getElementById('p-total').innerText = total.toFixed(2) + ' ' + curr;
 
       const pLogo = document.getElementById('p-logo');
-      const savedLogo = localStorage.getItem('dofily_logo');
+      const savedLogo = safeGet('dofily_logo');
       if (savedLogo) { pLogo.src = savedLogo; pLogo.style.display = 'block'; } else { pLogo.style.display = 'none'; }
 
       const pCachet = document.getElementById('p-cachet');
-      const savedCachet = localStorage.getItem('dofily_cachet');
+      const savedCachet = safeGet('dofily_cachet');
       if (savedCachet) { pCachet.src = savedCachet; pCachet.style.display = 'block'; } else { pCachet.style.display = 'none'; }
 
       document.getElementById('p-watermark').style.display = hideWatermark ? 'none' : 'block';
@@ -513,7 +514,7 @@
       if (client && phone) {
         if (!savedClients.some(c => c.phone === phone)) {
           savedClients.push({ name: client, phone: phone });
-          localStorage.setItem('dofily_clients', JSON.stringify(savedClients));
+          safeSet('dofily_clients', JSON.stringify(savedClients));
           populateSavedClientsDropdown();
         }
       }
@@ -542,7 +543,7 @@
       };
 
       archive.unshift(entry);
-      localStorage.setItem('dofily_archive', JSON.stringify(archive));
+      safeSet('dofily_archive', JSON.stringify(archive));
       alert('✅ تم حفظ نسخة الدوفي فـ الأرشيف بنجاح!');
     }
 
@@ -589,7 +590,7 @@
     function delFromArchive(idx) {
       if(confirm('واش متأكد باغي تحذف هاد الدوفي من الأرشيف؟')) {
         archive.splice(idx, 1);
-        localStorage.setItem('dofily_archive', JSON.stringify(archive));
+        safeSet('dofily_archive', JSON.stringify(archive));
         openArchiveModal();
       }
     }
@@ -603,7 +604,6 @@
         openAdminAuth();
       }, 1500);
     }
-
     function cancelPress() {
       clearTimeout(pressTimer);
     }
@@ -613,17 +613,6 @@
     logoEl.addEventListener('mousedown', startPress);
     logoEl.addEventListener('mouseup', cancelPress);
     logoEl.addEventListener('mouseleave', cancelPress);
-
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#admin') {
-        openAdminAuth();
-        history.replaceState(null, null, window.location.pathname);
-      }
-    });
-    if (window.location.hash === '#admin') {
-      openAdminAuth();
-      history.replaceState(null, null, window.location.pathname);
-    }
 
     function openAdminAuth() {
       const pass = prompt("🔐 لوحة التحكم السرية للمدير:\nأدخل الرمز السري (Default: 2026):");
@@ -646,7 +635,7 @@
 
     function toggleWatermark() {
       hideWatermark = !hideWatermark;
-      localStorage.setItem('dofily_hide_watermark', hideWatermark.toString());
+      safeSet('dofily_hide_watermark', hideWatermark.toString());
       updateWatermarkBtnText();
       alert(hideWatermark ? "✅ تم تفعيل وضع Pro VIP (تم إخفاء العلامة المائية فـ PDF)" : "تمت إعادة إظهار العلامة المائية.");
     }
@@ -664,7 +653,7 @@
 
     function resetAllAppData() {
       if (confirm("⚠️ تحذير: واش متأكد باغي تمسح كاع البيانات المخزنة وتبدأ التطبيق من الصفر؟")) {
-        localStorage.clear();
+        try { localStorage.clear(); } catch(e){}
         alert("تم مسح جميع البيانات بنجاح!");
         location.reload();
       }
@@ -672,11 +661,24 @@
 
     function setLang(lang) {
       document.querySelectorAll('.lang-btns button').forEach(b => b.classList.remove('active'));
-      if(lang === 'darija' || lang === 'ar') {
-        document.body.dir = 'rtl';
-      } else {
-        document.body.dir = 'ltr';
-      }
+      const isRtl = (lang === 'darija' || lang === 'ar');
+      document.body.dir = isRtl ? 'rtl' : 'ltr';
+      
+      const labels = {
+        darija: { type: 'نوع الوثيقة:', myname: 'اسم الحرفي / الشركة:', cname: 'اسم الكليان:', currency: 'العملة المعتمدة:' },
+        ar: { type: 'نوع المستند:', myname: 'اسم المنشأة / المهني:', cname: 'اسم العميل:', currency: 'العملة:' },
+        fr: { type: 'Type de document:', myname: 'Entreprise / Artisan:', cname: 'Nom du Client:', currency: 'Devise:' },
+        en: { type: 'Document Type:', myname: 'Business / Freelancer:', cname: 'Client Name:', currency: 'Currency:' }
+      };
+
+      const selected = labels[lang] || labels['darija'];
+      document.getElementById('lbl-type').innerText = selected.type;
+      document.getElementById('lbl-myname').innerText = selected.myname;
+      document.getElementById('lbl-cname').innerText = selected.cname;
+      document.getElementById('lbl-currency').innerText = selected.currency;
+
+      const idx = { darija: 0, ar: 1, fr: 2, en: 3 }[lang] || 0;
+      document.querySelectorAll('.lang-btns button')[idx].classList.add('active');
     }
 
     loadDraft();
